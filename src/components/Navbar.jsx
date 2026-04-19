@@ -1,7 +1,6 @@
 import { NavLink, Link } from 'react-router-dom';
 
 const Navbar = () => {
-  // Aktif link stili için yardımcı fonksiyon
   const navLinkClass = ({ isActive }) => 
     `transition-all duration-300 hover:text-red-500 uppercase text-xs tracking-[0.2em] font-bold ${
       isActive ? 'text-red-600' : 'text-gray-300'
@@ -11,7 +10,6 @@ const Navbar = () => {
     <nav className="fixed w-full z-[100] bg-black/60 backdrop-blur-xl border-b border-white/5 shadow-2xl">
       <div className="w-full px-8 md:px-20 py-5 flex justify-between items-center">
         
-        {/* --- MODERN LOGO TASARIMI --- */}
         <Link to="/" className="flex items-center gap-3 group">
           <div className="flex flex-col items-end">
             <span className="text-3xl md:text-4xl font-black italic tracking-tighter text-white leading-none group-hover:text-red-600 transition-colors">
@@ -20,7 +18,6 @@ const Navbar = () => {
             <div className="h-[3px] w-full bg-red-600 scale-x-0 group-hover:scale-x-100 transition-transform origin-right mt-1"></div>
           </div>
           
-          {/* Hız Göstergesi Efekti */}
           <div className="hidden sm:flex gap-1 items-end h-4">
             <div className="w-1 h-2 bg-white/20"></div>
             <div className="w-1 h-3 bg-white/40"></div>
@@ -28,7 +25,6 @@ const Navbar = () => {
           </div>
         </Link>
         
-        {/* --- NAVİGASYON LİNKLERİ --- */}
         <div className="hidden md:flex items-center gap-8">
           <NavLink to="/" className={navLinkClass}>
             Home
@@ -43,7 +39,6 @@ const Navbar = () => {
             Locations
           </NavLink>
           
-          {/* Vurgulu Araba Linki */}
           <NavLink 
             to="/cars" 
             className={({ isActive }) => 
@@ -58,7 +53,6 @@ const Navbar = () => {
           </NavLink>
         </div>
 
-        {/* Mobil Görünüm için Küçük Bir Detay (Opsiyonel) */}
         <div className="md:hidden text-red-600 font-black italic">
           MENU
         </div>

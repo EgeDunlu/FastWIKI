@@ -6,18 +6,15 @@ const Cast = () => {
   const [cast, setCast] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  
-  // NEW: State to control how many actors are shown (Criterion 3.b)
   const [displayLimit, setDisplayLimit] = useState(8);
 
   useEffect(() => {
     const fetchCast = async () => {
       try {
-        // Fetching credits from 3 key movies to build a rich "Family" list
         const [movie1, movie3, movie5] = await Promise.all([
-          api.get('/movie/9799/credits'),  // Fast & Furious 1
-          api.get('/movie/9615/credits'),  // Tokyo Drift
-          api.get('/movie/51497/credits')  // Fast Five
+          api.get('/movie/9799/credits'),
+          api.get('/movie/9615/credits'),
+          api.get('/movie/51497/credits')
         ]);
         
         const combinedCast = [
@@ -26,12 +23,10 @@ const Cast = () => {
           ...movie5.data.cast
         ];
 
-        // Remove duplicates by Actor ID
         const uniqueCast = Array.from(
           new Map(combinedCast.map(actor => [actor.id, actor])).values()
         );
 
-        // Sort by popularity and take the top 40 members to have enough data for "Load More"
         const familyCast = uniqueCast
           .sort((a, b) => b.popularity - a.popularity)
           .slice(0, 40); 
@@ -48,7 +43,6 @@ const Cast = () => {
     fetchCast();
   }, []);
 
-  // Increase the display limit when button is clicked
   const handleLoadMore = () => {
     setDisplayLimit(prevLimit => prevLimit + 8);
   };
@@ -65,14 +59,12 @@ const Cast = () => {
         <p className="text-gray-400 text-lg italic italic">"I don't have friends, I've got family." - Dom Toretto</p>
       </div>
       
-      {/* Responsive Grid Layout (Criterion 4.d) */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-8">
         {cast.slice(0, displayLimit).map((actor) => (
           <CastCard key={actor.id} actor={actor} />
         ))}
       </div>
 
-      {/* LOAD MORE BUTTON (Criterion 3.b Requirement) */}
       {displayLimit < cast.length && (
         <div className="mt-20 text-center">
           <button 

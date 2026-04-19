@@ -9,26 +9,21 @@ const Locations = () => {
   useEffect(() => {
     const fetchLocations = async () => {
       try {
-        // İkonik mekanlara sahip 4 filmin ID'leri:
-        // Tokyo Drift (9615), Fast Five (51497), Furious 7 (168259), Hızlı ve Öfkeli 9 (385128)
         const movieIds = [9615, 51497, 168259, 385128];
         
-        // Filmlerin detaylarını aynı anda çekiyoruz
         const responses = await Promise.all(
           movieIds.map(id => api.get(`/movie/${id}`))
         );
 
         let allLocations = [];
         
-        // Filmlerin 'production_countries' (Çekim yapılan ülkeler) verisini alıyoruz
         responses.forEach(res => {
           if (res.data.production_countries) {
             res.data.production_countries.forEach(country => {
               allLocations.push({
-                id: country.iso_3166_1, // Benzersiz ID (Örn: "JP", "BR")
+                id: country.iso_3166_1,
                 name: country.name,
-                featuredIn: res.data.title, // Hangi filmde geçtiği
-                // O filmin arka plan resmini mekan resmi olarak kullanıyoruz
+                featuredIn: res.data.title,
                 image: res.data.backdrop_path 
                   ? `https://image.tmdb.org/t/p/w780${res.data.backdrop_path}` 
                   : 'https://via.placeholder.com/780x439?text=Location+Image'
@@ -37,7 +32,6 @@ const Locations = () => {
           }
         });
 
-        // ABD gibi ülkeler birden fazla filmde geçiyorsa, tekrarı önlemek için listeyi benzersiz (unique) yapıyoruz
         const uniqueLocations = Array.from(new Map(allLocations.map(loc => [loc.id, loc])).values());
 
         setLocations(uniqueLocations);
@@ -69,7 +63,6 @@ const Locations = () => {
                 alt={loc.name} 
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               />
-              {/* Ülke Kodu Rozeti */}
               <div className="absolute top-4 right-4 bg-red-600/90 backdrop-blur-md text-white font-bold px-3 py-1 rounded-lg">
                 {loc.id}
               </div>

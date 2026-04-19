@@ -1,5 +1,4 @@
 const CastCard = ({ actor }) => {
-  // TMDB'den gelen profil fotoğrafını birleştir (Fotoğraf yoksa placeholder koy)
   const profileUrl = actor.profile_path 
     ? `https://image.tmdb.org/t/p/w500${actor.profile_path}`
     : 'https://via.placeholder.com/500x750?text=No+Image';

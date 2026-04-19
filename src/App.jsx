@@ -15,7 +15,6 @@ const AppContent = () => {
     <div className="min-h-screen bg-neutral-900 bg-gradient-to-br from-neutral-900 to-black font-sans flex flex-col">
       <Navbar />
       
-      {/* Koşullu Main: Ana sayfada kısıtlama yok, diğerlerinde container var  */}
       <main className={`flex-grow relative ${location.pathname !== '/' ? 'container mx-auto px-4' : 'w-full'}`}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -27,7 +26,6 @@ const AppContent = () => {
         </Routes>
       </main>
 
-      {/* Ana sayfa hariç her yerde Footer göster [cite: 47, 57] */}
       {location.pathname !== '/' && <Footer />}
     </div>
   );

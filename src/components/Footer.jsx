@@ -3,7 +3,6 @@ const Footer = () => {
     <footer className="mt-20 border-t border-white/10 bg-black/40 backdrop-blur-md py-10">
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          {/* Logo ve Slogan */}
           <div className="text-center md:text-left">
             <h2 className="text-xl font-black italic tracking-widest text-red-600">
               FAST<span className="text-white">WIKI</span>
@@ -13,7 +12,6 @@ const Footer = () => {
             </p>
           </div>
 
-          {/* Orta Kısım - Aile Temalı Yazı */}
           <div className="text-center">
             <p className="text-gray-400 text-sm font-medium">
               This project was developed for the <span className="text-red-500">SE 3355</span> Midterm assignment.
@@ -23,7 +21,6 @@ const Footer = () => {
             </p>
           </div>
 
-          {/* İletişim & Sosyal Medya */}
           <div className="flex flex-col items-center md:items-end gap-3">
             <a href="mailto:egedunlu11@gmail.com" className="text-gray-400 hover:text-red-500 transition-colors text-sm font-medium flex items-center gap-2 group">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-gray-500 group-hover:text-red-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">

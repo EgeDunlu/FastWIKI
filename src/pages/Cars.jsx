@@ -14,7 +14,6 @@ const Cars = () => {
 
       if (playPromise !== undefined) {
         playPromise.catch(error => {
-
           console.log("Otomatik çalma için kullanıcı etkileşimi bekleniyor.");
         });
       }

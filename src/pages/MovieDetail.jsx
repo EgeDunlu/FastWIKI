@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import api from '../services/api';
 
 const MovieDetail = () => {
-  const { id } = useParams(); // URL'den film ID'sini alıyoruz
+  const { id } = useParams();
   const [movie, setMovie] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -11,7 +11,6 @@ const MovieDetail = () => {
   useEffect(() => {
     const fetchMovieDetail = async () => {
       try {
-        // Belirli bir filmin tüm detaylarını çekiyoruz
         const response = await api.get(`/movie/${id}`);
         setMovie(response.data);
         setLoading(false);
@@ -38,19 +37,16 @@ const MovieDetail = () => {
 
   return (
     <div className="pt-24 pb-10 min-h-screen">
-      {/* Geri Dön Butonu */}
       <Link to="/movies" className="inline-block mb-6 text-gray-400 hover:text-white transition-colors">
         &larr; Back to Movies
       </Link>
 
       <div className="relative rounded-2xl overflow-hidden bg-black/50 border border-white/10 backdrop-blur-md">
-        {/* Arka Plan Afişi (Silik) */}
         <div 
           className="absolute inset-0 opacity-20 bg-cover bg-center"
           style={{ backgroundImage: `url(${backdropUrl})` }}
         ></div>
         
-        {/* İçerik */}
         <div className="relative flex flex-col md:flex-row gap-8 p-8 z-10">
           <img 
             src={posterUrl} 

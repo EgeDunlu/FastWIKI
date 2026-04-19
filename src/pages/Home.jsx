@@ -9,12 +9,9 @@ const Particle = ({ x, y }) => {
   });
 
   useEffect(() => {
-    // Dağılma alanını biraz daralttık ki daha zarif dursun
     const dx = (Math.random() - 0.5) * 100;
     const dy = (Math.random() - 0.5) * 100;
-    // Boyutları küçülttük (0.2 ile 1.0 arası)
     const size = Math.random() * 0.8 + 0.2;
-    // Modern bir etki için dönüş (rotation) animasyonu da ekledik
     const rot = (Math.random() - 0.5) * 180;
 
     const raf = requestAnimationFrame(() => {
@@ -34,7 +31,6 @@ const Particle = ({ x, y }) => {
       className="absolute pointer-events-none mix-blend-screen"
       style={{ ...style }}
     >
-      {/* Modern, 4 köşeli kavisli yıldız (sparkle) ikonu */}
       <svg
         width="14" height="14"
         viewBox="0 0 24 24"
@@ -51,12 +47,10 @@ const Home = () => {
   const [hasStarted, setHasStarted] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
 
-  // Dramatik kararma efekti için yeni state
   const [isFadingOut, setIsFadingOut] = useState(false);
 
   const videoRef = useRef(null);
 
-  // Kullanıcının ekleyeceği gerilim müziği için referans
   const tensionMusicRef = useRef(null);
 
   const [particles, setParticles] = useState([]);
@@ -64,7 +58,7 @@ const Home = () => {
   const particleIdRef = useRef(0);
 
   const handleMouseMove = (e) => {
-    if (hasStarted || isFadingOut) return; // Geçiş sırasında partikül çıkmasın
+    if (hasStarted || isFadingOut) return;
     const now = Date.now();
     if (now - lastParticleTime.current > 20) {
       lastParticleTime.current = now;
@@ -87,9 +81,7 @@ const Home = () => {
     }
   };
 
-  // Deneyimi başlatan fonksiyon (Gaza Bas)
   const startExperience = () => {
-    // 1. Ekranı karartmaya başla ve müziği başlat
     setIsFadingOut(true);
 
     if (tensionMusicRef.current) {
@@ -97,7 +89,6 @@ const Home = () => {
       tensionMusicRef.current.play().catch(e => console.log("Ses oynatma hatası:", e));
     }
 
-    // 2. Ekran tam siyah olduktan sonra bekle ve 4.5. saniyede (ses efektinin finaline doğru) videoyu başlat
     setTimeout(() => {
       setHasStarted(true);
 
@@ -106,19 +97,16 @@ const Home = () => {
         videoRef.current.play();
       }
 
-      // 3. Perdeyi açarak (fade-in) videoyu göster. (Transition süresi 1500ms olduğu için 6. saniyede tam aydınlanmış olacak)
       setIsFadingOut(false);
 
-    }, 4500); // 4.5 saniye siyah ekranda bekleme süresi
+    }, 4500);
   };
 
-  // Sağ alttaki buton için ses kontrol fonksiyonu
   const toggleMute = () => {
     if (videoRef.current) {
       videoRef.current.muted = !videoRef.current.muted;
       setIsMuted(videoRef.current.muted);
     }
-    // Gerilim müziğinin de sesini kısmak istersen:
     if (tensionMusicRef.current) {
       tensionMusicRef.current.muted = !tensionMusicRef.current.muted;
     }
@@ -127,20 +115,15 @@ const Home = () => {
   return (
     <div className="absolute top-0 left-0 w-full h-screen overflow-hidden flex items-center bg-black">
 
-      {/* KULLANICININ EKLENECEĞİ GERİLİM MÜZİĞİ */}
-      {/* Talimat: public klasörünün içine 'tension_music.mp3' (veya başka isimde) dosyanı at ve src kısmını ona göre güncelle. */}
       <audio ref={tensionMusicRef}>
         <source src="/tension_music.mp3" type="audio/mpeg" />
       </audio>
 
-      {/* 1. KATMAN: DRAMATİK KARARMA PERDESİ */}
-      {/* Bu div, isFadingOut true olduğunda ekranı zifiri karanlık yapar, false olduğunda görünmez olur. */}
       <div
         className={`absolute inset-0 z-[200] bg-black pointer-events-none transition-opacity duration-[1500ms] ${isFadingOut ? 'opacity-100' : 'opacity-0'
           }`}
       ></div>
 
-      {/* 2. KATMAN: GİRİŞ EKRANI (SPLASH SCREEN) */}
       {!hasStarted && (
         <div
           className="absolute inset-0 z-[100] bg-black flex flex-col items-center justify-center overflow-hidden"
@@ -160,13 +143,10 @@ const Home = () => {
             onClick={startExperience}
             className="relative z-10 group px-14 py-6 flex items-center justify-center transition-all duration-700 hover:scale-105"
           >
-            {/* Çerçeve Efekti */}
             <div className="absolute inset-0 border border-white/10 group-hover:border-red-600/80 transition-colors duration-500"></div>
 
-            {/* Arka plan Glow Efekti */}
             <div className="absolute inset-0 bg-black/40 group-hover:bg-red-600/10 backdrop-blur-md transition-all duration-500 group-hover:shadow-[0_0_50px_rgba(220,38,38,0.5)]"></div>
 
-            {/* Metin */}
             <span className="relative text-gray-500 group-hover:text-white font-black text-xl md:text-2xl uppercase italic tracking-[0.4em] transition-all duration-500">
               HIT THE GAS
             </span>
@@ -175,7 +155,6 @@ const Home = () => {
         </div>
       )}
 
-      {/* 3. KATMAN: VİDEO KATMANI */}
       <div className="absolute inset-0 z-0">
         <video
           ref={videoRef}
@@ -188,10 +167,8 @@ const Home = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/60"></div>
       </div>
 
-      {/* 4. KATMAN: ANA İÇERİK */}
       <div className="relative z-20 w-full px-8 md:px-20 lg:px-32">
         <div className="max-w-5xl">
-          {/* YENİ MODERN, DEVASA BAŞLIK */}
           <h1 className="text-[4.5rem] sm:text-[7rem] md:text-[9rem] lg:text-[11rem] leading-[0.85] font-black mb-8 tracking-tighter uppercase italic flex flex-col group cursor-default">
             <span
               className="text-transparent transition-all duration-700 group-hover:text-white"
@@ -226,7 +203,6 @@ const Home = () => {
         </div>
       </div>
 
-      {/* 🔊 SAĞ ALTTAKİ SES KONTROL BUTONU (Giriş yaptıktan sonra görünür) */}
       {hasStarted && (
         <button
           onClick={toggleMute}
